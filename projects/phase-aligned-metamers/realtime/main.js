@@ -832,7 +832,8 @@ async function main() {
             state.gaze[0], state.gaze[1], uniformLevel(), img.maxLayer,
             0, 0, state.distance, currentMode(),
             r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7],
-            canvas.width, canvas.height, state.showGaze && !currentView().noGaze ? 1 : 0, gain,
+            // canvas size in CSS px (only the gaze marker uses it): the ring has the same size on every screen
+            canvas.clientWidth || canvas.width, canvas.clientHeight || canvas.height, state.showGaze && !currentView().noGaze ? 1 : 0, gain,
             currentMode() === 18 ? state.enhLevel : state.level, displayScale(), 0, c,
         ]));
         device.queue.writeBuffer(composeBuffer, 0, new Float32Array([c, 0, gain, excludedBits()]));   // base: per-pixel blur

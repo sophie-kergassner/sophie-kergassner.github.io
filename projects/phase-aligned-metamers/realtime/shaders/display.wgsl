@@ -156,13 +156,14 @@ fn fs(in: VSOut) -> @location(0) vec4<f32> {
         default: { rgb = vec3<f32>(0.0); }
     }
 
-    // gaze marker: beige ring (radius 7, 2 canvas px wide, anti-aliased) with a soft drop shadow (offset 1 px down,
-    // blur ~3 px, 35 % black), like the overlay buttons; measured in canvas px at the continuous position
+    // gaze marker: beige ring (radius 5.5, 2 CSS px wide: 13 px across, as on the rest of the project page,
+    // anti-aliased) with a soft drop shadow (offset 1 px down,
+    // blur ~3 px, 35 % black), like the overlay buttons; measured in CSS px at the continuous position
     if (P.disp.z > 0.5) {
         let px_per_canvas = P.size.x / P.disp.x;
         let rc = vec2<f32>(in.uv.y * size.y, in.uv.x * size.x) - 0.5;              // (row, col), continuous
-        let ring = abs(distance(rc, P.gaze.xy) / px_per_canvas - 7.0) - 1.0;        // signed distance to the ring
-        let shadow_d = abs(distance(rc - vec2<f32>(px_per_canvas, 0.0), P.gaze.xy) / px_per_canvas - 7.0) - 1.0;
+        let ring = abs(distance(rc, P.gaze.xy) / px_per_canvas - 5.5) - 1.0;        // signed distance to the ring
+        let shadow_d = abs(distance(rc - vec2<f32>(px_per_canvas, 0.0), P.gaze.xy) / px_per_canvas - 5.5) - 1.0;
         let shadow = 0.35 * exp(-pow(max(shadow_d, 0.0) / 3.0, 2.0));
         rgb = mix(rgb, vec3<f32>(0.0), shadow);
         rgb = mix(rgb, vec3<f32>(0.945, 0.937, 0.890), clamp(0.5 - ring, 0.0, 1.0));   // beige #f1efe3
