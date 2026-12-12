@@ -4,79 +4,349 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>It’s Not Just a Phase: Phase-Aligned Peripheral Metamers</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="projects.css">
     <link rel="stylesheet" href="projects/phase-aligned-metamers/phase-aligned-metamers-style.css">
-    <link rel="stylesheet" href="projects/phase-aligned-metamers/study/study.css?v=31">
+    <link rel="stylesheet" href="projects/phase-aligned-metamers/explainer/explainer.css?v=12">
 
     <meta property="og:title" content="It’s Not Just a Phase: Creating Phase-Aligned Peripheral Metamers" />
     <meta property="og:description" content="We present a method for enhancing the perceived quality of foveated images by extrapolating local image statistics, such as intensity, orientation and especially phase, from coarse to fine scales. In particular, we demonstrate that correct phase alignment across space and scales is crucial for achieving perceptually convincing image quality." />
-    <!-- <meta property="og:image" content="https://sophie-kergassner.github.io/projects/depth-in-periphery/website-preview.jpg" />
-    <meta property="og:url" content="https://sophie-kergassner.github.io/projects/depth-in-periphery" /> -->
+    <meta property="og:image" content="https://sophie-kergassner.github.io/projects/phase-aligned-metamers/website-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://sophie-kergassner.github.io/phase-aligned-metamers.html" />
     <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
 </head>
 
 <style>
     :root {
         --highlight-color:#bf0c4c;
-        --highlight-color-dark:#6e072c; /*072240*/
+        --highlight-color-dark:#6e072c;
         --gray-light: #f1efe3;
         --gray-medium: #ede8dc;
         --gray-dark: #d2c5b2;
     }
 </style>
 
-<body>
+<body class="v2">
 
-    <div class="home-bar"> 
-        <div class="container-wide"> 
+    <div class="home-bar">
+        <div class="container-wide">
             <a href="index.html">
                 <svg class="home-arrow" viewBox="0 0 24 24"><path d="M21 12H3M3 12l6-6M3 12l6 6" /></svg>Home
             </a>
         </div>
     </div>
 
+    <!-- ============================== HEADER + TEASER ============================== -->
+    <div class="container" style="margin-bottom: 48px;">
+        <div class="section" style="margin-bottom: 0;">
+            <h3>ACM SIGGRAPH Conference Papers&nbsp;'26</h3>
+            <h1>It’s Not Just a Phase: Creating Phase-Aligned Peripheral Metamers</h1>
 
-
-    <div class="container">
-        
-        <div class="section">
-            <h3>
-                ACM SIGGRAPH Conference Papers&nbsp;'26
-            </h3>
-            <h1>
-                It’s Not Just a Phase: Creating Phase-Aligned Peripheral Metamers
-            </h1>
-            
             <p class="publication-authors">
                 <span class="author-highlight"><a href="https://sophie-kergassner.github.io">Sophie Kergaßner</a></span>,
                 <a href="https://www.pdf.inf.usi.ch/people/piotr/">Piotr Didyk</a><br>
                 <span style="font-style: italic; font-size: 0.8em;">Università della Svizzera italiana</span>
             </p>
-            
-            <p>
-                We present a method for enhancing the perceived quality of foveated images by extrapolating local image statistics, such as intensity, orientation and especially phase, from coarse to fine scales. In particular, we demonstrate that correct phase alignment across space and scales is crucial for achieving perceptually convincing image quality.
+
+            <p class="v2-tldr">
+                Foveated rendering blurs the periphery, and blur is easy to spot. We put back the missing detail as cheap,
+                synthesized noise that follows the image's own local statistics: intensity, orientation and, above all,
+                <strong>phase</strong>.
             </p>
 
             <div class="button-container">
-                <a class="button-link" href="https://dl.acm.org/doi/epdf/10.1145/3799902.3811056" target="_blank" >
+                <a class="button-link" href="https://dl.acm.org/doi/epdf/10.1145/3799902.3811056" target="_blank">
                     <svg width="18" height="12" viewBox="9 0 18 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 21L21 3M15 3h6v6" /></svg>
                     Paper (14&ThinSpace;MB)
                 </a>
-                <a class="button-link" href="https://github.com/sophie-kergassner/phase-aligned-metamers" target="_blank" >
+                <a class="button-link" href="https://github.com/sophie-kergassner/phase-aligned-metamers" target="_blank">
                     <svg width="18" height="12" viewBox="9 0 18 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 21L21 3M15 3h6v6" /></svg>
                     Code (GitHub)
                 </a>
-                <a class="button-link" href="https://doi.org/10.5281/zenodo.24483038" target="_blank" >
+                <a class="button-link" href="https://doi.org/10.5281/zenodo.24483038" target="_blank">
                     <svg width="18" height="12" viewBox="9 0 18 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 21L21 3M15 3h6v6" /></svg>
                     Dataset (Zenodo)
                 </a>
-                <a class="button-link" href="https://dl.acm.org/doi/10.1145/3799902.3811056" target="_blank" > 
+                <a class="button-link" href="https://dl.acm.org/doi/10.1145/3799902.3811056" target="_blank">
                     <svg width="18" height="12" viewBox="9 0 18 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 21L21 3M15 3h6v6" /></svg>
                     ACM Digital Library
                 </a>
             </div>
 
+            <div class="fig" style="margin-top: 32px;">
+                <div class="teaser" tabindex="0" aria-label="Video: the gaze moves over the image. Left of the divider foveated, right of it ours. Drag or use the arrow keys to move the divider."
+                     data-poster="projects/phase-aligned-metamers/explainer/teaser_poster.webp"
+                     data-gaze="projects/phase-aligned-metamers/explainer/teaser_gaze.json" data-button="teaserBtn">
+                    <video muted playsinline loop preload="auto" src="projects/phase-aligned-metamers/explainer/teaser.mp4"></video>
+                    <canvas></canvas>
+                    <div class="gaze" hidden></div>
+                    <div class="wipe-handle"></div>
+                    <span class="img-label l">Foveated</span>
+                    <span class="img-label r">Ours</span>
+                    <div class="teaser-icons">
+                        <button type="button" id="teaserBtn" title="Hold the gaze" aria-label="Hold the gaze"></button>
+                        <button type="button" class="teaser-fs" title="Full screen (Esc to leave)" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+                    </div>
+                </div>
+                <p class="fig-cap" style="max-width: none;">The image is rendered for the gaze point and follows it. Drag to compare. On a large display, keep your eyes on the gaze point: in the periphery, the two sides should be hard to tell apart.</p>
+            </div>
+            <p class="v2-video-hint" style="margin-top: 16px;">Prefer video? Watch the <a href="#videos">5-minute summary</a>.</p>
+        </div>
+    </div>
+
+    <!-- ============================== SECTION INDEX ============================== -->
+    <nav class="v2-nav" aria-label="Sections">
+        <ol>
+            <li><a href="#foveation"><span class="n">1</span>Foveation</a></li>
+            <li><a href="#missing"><span class="n">2</span>Missing Signal</a></li>
+            <li><a href="#phase"><span class="n">3</span>Why Phase</a></li>
+            <li><a href="#extrapolate"><span class="n">4</span>Extrapolate</a></li>
+            <li><a href="#synthesize"><span class="n">5</span>Synthesize</a></li>
+            <li><a href="#study"><span class="n">6</span>User Study</a></li>
+            <li><a href="#demo"><span class="n">7</span>Try It</a></li>
+            <li><a href="#videos"><span class="n">8</span>Videos</a></li>
+            <li><a href="#paper"><span class="n">9</span>Paper</a></li>
+        </ol>
+    </nav>
+
+    <div class="container" style="margin-top: 72px;">
+
+        <!-- ============================== 1 FOVEATION ============================== -->
+        <div class="section" id="foveation">
+            <h2>Foveation throws away the fine detail</h2>
+            <p class="v2-lead">
+                Foveated rendering follows the gaze: sharp where you look, more and more blurred further out. Blurring removes
+                the high spatial frequencies, the fine detail. A Laplacian pyramid makes this visible: it splits the image into
+                octave bands, from the finest detail (L0) to coarser structure (here up to L3). The stronger the foveation, the closer to the
+                gaze each fine band disappears. The hatched parts are the missing signal, and this is what we want to bring
+                back, without rendering it.
+            </p>
+            <div class="fig pyr">
+                <div class="pyr-left">
+                    <label class="v2-fill"><input type="range" min="0" max="200" step="1" value="0" aria-label="Foveation strength">
+                        <span class="v2-fill-text"><span>Foveation Strength</span><span class="val"></span></span></label>
+                    <div class="pyr-keys">
+                        <span class="key"><span class="hatch-key"></span>Missing Signal</span>
+                        <span class="gaze-key"><i></i>Gaze Point</span>
+                    </div>
+                    <div class="pyr-img"></div>
+                </div>
+                <span class="pyr-note">This is what<br>we bring back</span>
+                <div><div class="pyr-stack" role="img" aria-label="Laplacian pyramid, L0 (finest) to L3; after foveation, the hatched parts of each band are missing."></div></div>
+            </div>
+        </div>
+
+        <!-- ============================== 2 MISSING SIGNAL ============================== -->
+        <div class="section" id="missing">
+            <h2>Three statistics describe the missing signal</h2>
+            <p class="v2-lead">
+                Take a small patch and blur it. The difference between the sharp and the blurred patch is exactly the missing
+                signal: fine detail around zero, shown in grey.
+            </p>
+            <div class="fig stats-fig">
+                <div class="eqrow">
+                    <figure class="tile"><div class="frame"><img src="projects/phase-aligned-metamers/explainer/stats/full.webp" alt="" loading="lazy"></div><figcaption>Full Resolution</figcaption></figure>
+                    <span class="op">−</span>
+                    <figure class="tile"><div class="frame"><img src="projects/phase-aligned-metamers/explainer/stats/fov.webp" alt="" loading="lazy"></div><figcaption>Blurred / Foveated</figcaption></figure>
+                    <span class="op">=</span>
+                    <figure class="tile"><div class="frame"><img src="projects/phase-aligned-metamers/explainer/stats/missing.webp" alt="" loading="lazy"></div><figcaption>Missing Signal (Ground Truth)</figcaption></figure>
+                </div>
+
+                <p class="v2-lead" style="margin-top: 32px;">
+                    Locally, every band of this signal is described by three statistics: its <span class="st-int">intensity</span>
+                    (how strong), its <span class="st-dir">orientation</span> (which direction) and its <span class="st-phase">phase</span>
+                    (where the peaks sit: on a line or on an edge). Below, the signal is rebuilt from them. Turn a statistic down,
+                    and it is replaced by random values. With all three, the rebuilt signal closely matches the missing one. Without
+                    the phase, it does not match at all, even with the right intensity and orientation. So if we can estimate these
+                    three statistics where the detail is missing, we can bring the signal back.
+                </p>
+                <div class="eqrow">
+                    <figure class="tile"><div class="frame"><img class="rebuilt" alt="Signal rebuilt from the statistics"></div><figcaption>Rebuilt from the Statistics</figcaption></figure>
+                    <span class="op">+</span>
+                    <figure class="tile"><div class="frame"><img src="projects/phase-aligned-metamers/explainer/stats/fov.webp" alt="" loading="lazy"></div><figcaption>Blurred / Foveated</figcaption></figure>
+                    <span class="op">=</span>
+                    <figure class="tile"><div class="frame"><canvas class="enhanced" aria-label="Blurred patch plus the rebuilt signal"></canvas></div><figcaption>Enhanced</figcaption></figure>
+                </div>
+                <div class="knobrow">
+                    <div class="knobs">
+                        <label class="v2-fill"><input type="range" name="int" min="0" max="6" step="1" value="6" aria-label="Intensity kept">
+                            <span class="v2-fill-text"><span><i style="background: var(--c-int)"></i>Intensity</span><span class="val"></span></span></label>
+                        <label class="v2-fill"><input type="range" name="dir" min="0" max="6" step="1" value="6" aria-label="Orientation kept">
+                            <span class="v2-fill-text"><span><i style="background: var(--c-dir)"></i>Orientation</span><span class="val"></span></span></label>
+                        <label class="v2-fill"><input type="range" name="phase" min="0" max="6" step="1" value="6" aria-label="Phase kept">
+                            <span class="v2-fill-text"><span><i style="background: var(--c-phase)"></i>Phase</span><span class="val"></span></span></label>
+                    </div>
+                    <span class="op">+</span>
+                    <p class="fig-cap">How much of each statistic is kept: 100 % = as measured on the sharp patch, 0 % = a fixed random field. For this demonstration, we assume we know the statistics. In a foveated image we do not: that is the next problem. The patch is blurred uniformly to pyramid level 3; all images are pre-rendered with our reference implementation.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================== 3 WHY PHASE ============================== -->
+        <div class="section" id="phase">
+            <h2>It’s not just a phase</h2>
+            <p class="v2-lead">
+                Bringing the high frequencies back is not enough: they have to land in the right place. Each band is a wave,
+                and its phase says where its peaks sit. At an edge or a line, the bands of <em>all</em> scales line up in the
+                same place. Put the missing bands back with the wrong phase, and they work against the structure instead of
+                sharpening it. Shift the phases yourself: shift all bands by the same amount, and an edge turns into a line.
+            </p>
+            <div class="fig phase1d">
+                <div class="phase1d-top">
+                    <span class="v2-seg split sources">
+                        <button type="button" class="on" data-src="edge">Edge</button>
+                        <button type="button" data-src="line">Line</button>
+                    </span>
+                    <span class="v2-seg modes">
+                        <button type="button" data-mode="orig">Full Resolution</button>
+                        <button type="button" data-mode="fov">Foveated</button>
+                        <span class="v2-seg split"><button type="button" data-mode="rand">Bands Back, Wrong Phase</button><button type="button" class="reroll" title="Other wrong phases" aria-label="Other wrong phases">↻</button></span>
+                        <button type="button" data-mode="ours">Bands Back, Right Phase</button>
+                    </span>
+                </div>
+                <div class="p1d"></div>
+            </div>
+        </div>
+
+        <!-- ============================== 4 EXTRAPOLATE ============================== -->
+        <div class="section" id="extrapolate">
+            <h2>We rebuild the statistics from what is still there</h2>
+            <p class="v2-lead">
+                In a foveated image, the statistics of the missing bands cannot be measured: the detail is gone, and rendering it
+                would defeat the purpose. So everything we add comes from information that is already in the foveated image,
+                the coarser levels of the pyramid. Nothing is rendered at full resolution. We measure with a pair of kernels, on every level of the pyramid. Per pixel, they give three statistics.
+            </p>
+
+            <div class="fig kernel">
+                <figure><canvas class="kg"></canvas><figcaption>Orientation</figcaption></figure>
+                <figure><canvas class="kh"></canvas><figcaption>Phase</figcaption></figure>
+                <div>
+                    <p style="margin-bottom: 0;"><span class="st-int">Intensity</span>: how strongly the kernels respond.<br>
+                    <span class="st-dir">Orientation</span>: the direction in which they respond most.<br>
+                    <span class="st-phase">Phase</span>: whether they respond as to a line or as to an edge.</p>
+                </div>
+            </div>
+
+            <p class="v2-lead" style="margin-top: 40px;">
+                <span class="st-int">Intensity</span> follows a line over the levels. In natural images, the strength of the
+                bands changes smoothly from coarse to fine. We measure it on the levels that still exist everywhere, fit a
+                line, and read the strength of the missing levels off its extension.
+            </p>
+            <div class="fig">
+                <div class="strip">
+                    <figure class="tile"><div class="frame"><img src="projects/phase-aligned-metamers/explainer/strip_img.webp" alt="" loading="lazy"></div><figcaption>&nbsp;</figcaption></figure>
+                    <figure class="tile"><div class="frame" data-level="3"><img src="projects/phase-aligned-metamers/explainer/strip_int3.webp" alt="" loading="lazy"></div><figcaption>L3</figcaption></figure>
+                    <figure class="tile"><div class="frame" data-level="2"><img src="projects/phase-aligned-metamers/explainer/strip_int2.webp" alt="" loading="lazy"></div><figcaption>L2</figcaption></figure>
+                    <figure class="tile"><div class="frame" data-level="1"><img src="projects/phase-aligned-metamers/explainer/strip_int1.webp" alt="" loading="lazy"></div><figcaption>L1</figcaption></figure>
+                    <figure class="tile"><div class="frame" data-level="0"><img src="projects/phase-aligned-metamers/explainer/strip_int0.webp" alt="" loading="lazy"></div><figcaption>L0</figcaption></figure>
+                </div>
+                <div class="strip-legend"><span>Low</span><div class="bar" style="background:var(--warm)"></div><span>High</span><span class="desc">Local band strength</span></div>
+            </div>
+
+            <p class="v2-lead" style="margin-top: 40px;">
+                <span class="st-dir">Orientation</span> is the simplest one: structures keep their direction across scales,
+                so outside the line, each level takes the orientation of the next coarser level.
+            </p>
+            <div class="fig">
+                <div class="strip">
+                    <figure class="tile"><div class="frame"><img src="projects/phase-aligned-metamers/explainer/strip_img.webp" alt="" loading="lazy"></div><figcaption>&nbsp;</figcaption></figure>
+                    <figure class="tile"><div class="frame" data-level="3"><img src="projects/phase-aligned-metamers/explainer/strip_dir3.webp" alt="" loading="lazy"></div><figcaption>L3</figcaption></figure>
+                    <figure class="tile"><div class="frame" data-level="2"><img src="projects/phase-aligned-metamers/explainer/strip_dir2.webp" alt="" loading="lazy"></div><figcaption>L2</figcaption></figure>
+                    <figure class="tile"><div class="frame" data-level="1"><img src="projects/phase-aligned-metamers/explainer/strip_dir1.webp" alt="" loading="lazy"></div><figcaption>L1</figcaption></figure>
+                    <figure class="tile"><div class="frame" data-level="0"><img src="projects/phase-aligned-metamers/explainer/strip_dir0.webp" alt="" loading="lazy"></div><figcaption>L0</figcaption></figure>
+                </div>
+                <div class="strip-legend"><span>−90°</span><div class="bar" style="background:var(--cyclic)"></div><span>+90°</span><span class="desc">Dominant local orientation</span></div>
+            </div>
+
+            <p class="v2-lead" style="margin-top: 40px;">
+                <span class="st-phase">Phase</span> says what the structure is: a line or an edge. Where a level still exists,
+                we read this meaning from it and the level above. Where it is missing, we carry the meaning of the coarser
+                level over, only upsampled. So the new detail means the same as the coarser structure: where it shows a line,
+                the new detail forms a line; where it shows an edge, an edge.
+            </p>
+            <div class="fig">
+                <div class="strip">
+                    <figure class="tile"><div class="frame"><img src="projects/phase-aligned-metamers/explainer/strip_img.webp" alt="" loading="lazy"></div><figcaption>&nbsp;</figcaption></figure>
+                    <figure class="tile"><div class="frame" data-level="3"><img src="projects/phase-aligned-metamers/explainer/strip_sem3.webp" alt="" loading="lazy"></div><figcaption>L3</figcaption></figure>
+                    <figure class="tile"><div class="frame" data-level="2"><img src="projects/phase-aligned-metamers/explainer/strip_sem2.webp" alt="" loading="lazy"></div><figcaption>L2</figcaption></figure>
+                    <figure class="tile"><div class="frame" data-level="1"><img src="projects/phase-aligned-metamers/explainer/strip_sem1.webp" alt="" loading="lazy"></div><figcaption>L1</figcaption></figure>
+                    <figure class="tile"><div class="frame" data-level="0"><img src="projects/phase-aligned-metamers/explainer/strip_sem0.webp" alt="" loading="lazy"></div><figcaption>L0</figcaption></figure>
+                </div>
+                <div class="strip-legend"><span>Line</span><div class="bar" style="background:linear-gradient(90deg,#5b7088,#bf0c4c)"></div><span>Edge</span><span class="desc">What the phase means (pale: little structure)</span></div>
+            </div>
+        </div>
+
+        <!-- ============================== 5 SYNTHESIZE ============================== -->
+        <div class="section" id="synthesize">
+            <h2>From the statistics back to detail</h2>
+            <p class="v2-lead">
+                From the extrapolated statistics, we synthesize every missing band out of small kernels on a dense grid. Each
+                kernel is turned to the local <span class="st-dir">orientation</span>, shifted to the local
+                <span class="st-phase">phase</span> and scaled to the local <span class="st-int">intensity</span>. A band is only
+                added where its level is missing, so the area around the gaze stays untouched. The sum is added to the luminance
+                of the foveated image, at the cost of a few filter passes instead of rendering the detail.
+            </p>
+            <div class="fig synth">
+                <div class="bands-row">
+                    <figure class="tile"><div class="frame gz"><img class="masked" data-level="2" src="projects/phase-aligned-metamers/explainer/noise2.webp" alt="" loading="lazy"></div><figcaption>L2</figcaption></figure>
+                    <figure class="tile"><div class="frame gz"><img class="masked" data-level="1" src="projects/phase-aligned-metamers/explainer/noise1.webp" alt="" loading="lazy"></div><figcaption>L1</figcaption></figure>
+                    <figure class="tile"><div class="frame gz"><img class="masked" data-level="0" src="projects/phase-aligned-metamers/explainer/noise0.webp" alt="" loading="lazy"></div><figcaption>L0</figcaption></figure>
+                    <span class="op">=</span>
+                    <figure class="tile"><div class="frame gz"><img src="projects/phase-aligned-metamers/explainer/noise.webp" alt="" loading="lazy"></div><figcaption>Enhancement</figcaption></figure>
+                </div>
+                <div class="sumrow">
+                    <figure class="tile"><div class="frame gz"><img src="projects/phase-aligned-metamers/explainer/foveated.webp" alt="" loading="lazy"></div><figcaption>Foveated</figcaption></figure>
+                    <span class="op">+</span>
+                    <figure class="tile"><div class="frame gz"><img src="projects/phase-aligned-metamers/explainer/noise.webp" alt="" loading="lazy"></div><figcaption>Enhancement</figcaption></figure>
+                    <span class="op">=</span>
+                    <figure class="tile"><div class="frame gz"><img src="projects/phase-aligned-metamers/explainer/final.webp" alt="" loading="lazy"></div><figcaption>Enhanced (Ours)</figcaption></figure>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================== 6 USER STUDY ============================== -->
+        <div class="section" id="study">
+            <h2>Observers accepted about half the detail</h2>
+            <p class="v2-lead">
+                To find out how much detail each method can save, we ran a user study. Eleven observers compared degraded images
+                with the full-resolution reference, with the degradation starting outside a foveal mask of different radii. For
+                each method we measured how strong the foveation could be before observers started to notice: higher is better.
+            </p>
+            <div class="thr-plots">
+                <div class="thr-plot" data-methods="intensity_adjusted,oriented,phase_aligned" data-title="Thresholds of the three variants of our method by foveal mask radius">
+                </div>
+                <div class="thr-plot" data-methods="foveated_noCE,foveated_CE,phase_aligned" data-title="Thresholds of foveation, foveation with contrast enhancement and our method by foveal mask radius">
+                </div>
+            </div>
+            <p class="fig-cap">75 % detection thresholds, as the pyramid level of the input (L = log<sub>2</sub>(40 cpd / threshold)), with 95 % bootstrap intervals. The values in cycles per degree are in the table. Data: <a href="https://doi.org/10.5281/zenodo.24483038" target="_blank">Zenodo</a>.</p>
+            <details class="thr-table">
+                <summary>Show as Table</summary>
+                <table class="thr">
+                    <thead><tr><th>Method (threshold in cpd)</th><th>Free viewing</th><th>8°</th><th>16°</th><th>24°</th></tr></thead>
+                    <tbody>
+                        <tr><td><i style="background:#bf0c4c"></i>Foveation</td><td>25.6</td><td>10.8</td><td>5.6</td><td>4.7</td></tr>
+                        <tr><td><i style="background:#6e072c"></i>Foveation + contrast enhancement</td><td>25.6</td><td>7.8</td><td>4.8</td><td>3.0</td></tr>
+                        <tr><td><i style="background:#deaf6b"></i>Intensity</td><td>23.8</td><td>10.2</td><td>6.0</td><td>4.2</td></tr>
+                        <tr><td><i style="background:#de8400"></i>+ Orientation</td><td>23.9</td><td>13.6</td><td>4.9</td><td>3.9</td></tr>
+                        <tr class="ours"><td><i style="background:#377e8e"></i>+ Phase (ours)</td><td>20.6</td><td>5.2</td><td>2.9</td><td>1.9</td></tr>
+                    </tbody>
+                </table>
+            </details>
+            <p class="more-link"><a class="v2-btn" href="phase-aligned-metamers-study.html">Explore Every Stimulus of the Study ▸</a></p>
+        </div>
+
+        <!-- ============================== 7 DEMO ============================== -->
+        <div class="section" id="demo">
+            <h2>Try it yourself</h2>
+            <p class="v2-lead">
+                The whole pipeline, running in real time on the GPU of your browser. Move the gaze, switch to any stage you have
+                seen above, and change the parameters. For correct eccentricities, set the measured image width and your viewing
+                distance.
+            </p>
             <div class="pam-demo pam-teaser" data-pam-demo data-fixes="1,2" data-base="projects/phase-aligned-metamers/realtime/">
                 <div class="pam-canvas"><canvas id="canvas"></canvas>
                     <div id="legend" class="pam-legend" hidden><span id="legendMin"></span><div id="legendBar" class="pam-legend-bar"></div><span id="legendMax"></span><span id="legendUnit" class="pam-legend-unit"></span></div>
@@ -189,84 +459,29 @@
             </div>
         </div>
 
-
-        <div class="section">
-            <h2>Abstract</h2>
-            <p>
-                Novel display technologies can deliver high-quality images across a wide field of view, creating immersive experiences. While rendering for such devices is expensive, most of the content falls into peripheral vision, where human perception differs from that in the fovea. Consequently, it is critical to understand and leverage the limitations of visual perception to enable efficient rendering. A standard approach is to exploit the reduced sensitivity to spatial details in the periphery by reducing rendering resolution, so-called foveated rendering. While this strategy avoids rendering part of the content altogether, an alternative promising direction is to replace accurate and expensive rendering with inexpensive synthesis of content that is perceptually indistinguishable from the ground-truth image. In this paper, we propose such a method for the efficient generation of an image signal that substitutes the rendering of high-frequency details. The method is grounded in findings from image statistics, which show that preserving appropriate local statistics is critical for perceived image quality. Based on this insight, we extrapolate several local image statistics from foveated content into higher spatial frequency ranges that are attenuated or omitted in the rendering process. This rich set of statistics is later used to synthesize a signal that is added to the initial rendering, boosting its perceived quality. We focus on phase information, demonstrating the importance of its alignment across space and frequencies. We calibrate and compare our method with state-of-the-art strategies, showing a significant reduction in the content that must be accurately rendered at a relatively small extra cost for synthesizing the additional signal.
-            </p>
-        </div>
-        <div class="section">
-            <h2>Summary Video</h2>
+        <!-- ============================== 8 VIDEOS ============================== -->
+        <div class="section" id="videos">
+            <h2>Videos</h2>
             <div class="video">
-                <iframe style="width:100%; aspect-ratio:16/9; height:auto;" src="https://www.youtube.com/embed/pIEw7ndyX1o?si=oP_ImCr24sLGyZRQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                <iframe style="width:100%; aspect-ratio:16/9; height:auto;" src="https://www.youtube.com/embed/pIEw7ndyX1o?si=oP_ImCr24sLGyZRQ" title="Summary video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
             </div>
+            <p class="fig-cap">Summary video</p>
+            <div class="video" style="margin-top: 32px;">
+                <iframe style="width:100%; aspect-ratio:16/9; height:auto;" src="https://www.youtube.com/embed/u6xhzA40Af0?si=opIyZR0rUja6pN-A&amp;start=6803" title="Fast forward" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <p class="fig-cap">SIGGRAPH fast forward</p>
         </div>
 
-        
-        <div class="section">
-            <h2>User Study</h2>
-            <p>
-                Step into the observer's seat. This viewer shows every stimulus of our user study, either in 3D, exactly as it
-                appeared from the observer's eye, or flat in 2D, together with the viewing geometry: where the display sat, where
-                observers looked, and how far into the periphery each image fell. Pick a scene, method and blur level to see what
-                observers were shown and how often they spotted the difference. For the full study design and analysis, have a look
-                at the <a href="https://dl.acm.org/doi/epdf/10.1145/3799902.3811056" target="_blank">paper</a>.
-            </p>
-
-            <div class="pam-demo pam-study" data-pam-study data-base="projects/phase-aligned-metamers/study/">
-                <div class="pam-canvas">
-                    <canvas id="psCanvas"></canvas>
-                    <div class="pam-seg ps-viewbtns">
-                        <button type="button" id="psView2d" title="the image as it was shown on the display, front-on">2D View</button>
-                        <button type="button" id="psRingsBtn" class="on" title="eccentricity around the line of sight, in degrees">Eccentricity Rings</button>
-                        <button type="button" id="psSetupBtn" title="show the scene at its real size on your screen" aria-expanded="false">FOV Settings</button>
-                        <button type="button" id="psResetView" title="look at the fixation point again">Reset View</button>
-                    </div>
-                    <p class="ps-hint">Drag to look around, scroll to zoom.</p>
-                    <div id="psSetup" class="pam-popover ps-setup" hidden>
-                        <label class="ps-num">Screen width <span><input id="psScreenCm" type="number" min="10" max="1000" step="0.1"> cm</span></label>
-                        <label class="ps-num">Viewing distance <span><input id="psDist" type="number" min="10" max="1000" step="1"> cm</span></label>
-                        <p class="ps-setup-note">Measure the width of your whole screen with a ruler. True Size then shows the scene at its real angular size, for an eye at this distance in front of the image.</p>
-                        <div class="ps-num">Fixation point <span id="psEyePos" class="pam-seg"></span></div>
-                        <span class="pam-seg"><button type="button" id="psTrue">True Size</button></span>
-                        <p id="psFovInfo" class="ps-setup-note"></p>
-                    </div>
-                    <button type="button" id="psFullscreen" class="pam-fs" title="Full screen (Esc to leave)" aria-label="Full screen"></button>
-                </div>
-                <p class="pam-credits">
-                    The images are previews at half resolution: the finest differences tested in the study are not visible here.
-                    The full-resolution stimuli and all data are in the
-                    <a href="https://doi.org/10.5281/zenodo.24483038" target="_blank">dataset on Zenodo</a>.
+        <!-- ============================== 9 PAPER ============================== -->
+        <div class="section" id="paper">
+            <h2>Paper</h2>
+            <details class="v2-abstract">
+                <summary>Read the abstract</summary>
+                <p>
+                    Novel display technologies can deliver high-quality images across a wide field of view, creating immersive experiences. While rendering for such devices is expensive, most of the content falls into peripheral vision, where human perception differs from that in the fovea. Consequently, it is critical to understand and leverage the limitations of visual perception to enable efficient rendering. A standard approach is to exploit the reduced sensitivity to spatial details in the periphery by reducing rendering resolution, so-called foveated rendering. While this strategy avoids rendering part of the content altogether, an alternative promising direction is to replace accurate and expensive rendering with inexpensive synthesis of content that is perceptually indistinguishable from the ground-truth image. In this paper, we propose such a method for the efficient generation of an image signal that substitutes the rendering of high-frequency details. The method is grounded in findings from image statistics, which show that preserving appropriate local statistics is critical for perceived image quality. Based on this insight, we extrapolate several local image statistics from foveated content into higher spatial frequency ranges that are attenuated or omitted in the rendering process. This rich set of statistics is later used to synthesize a signal that is added to the initial rendering, boosting its perceived quality. We focus on phase information, demonstrating the importance of its alignment across space and frequencies. We calibrate and compare our method with state-of-the-art strategies, showing a significant reduction in the content that must be accurately rendered at a relatively small extra cost for synthesizing the additional signal.
                 </p>
-
-                <div class="ps-main">
-                <div class="ps-controls">
-                    <span class="ps-label">Scene</span><span id="psScene" class="pam-seg"></span>
-                    <span class="ps-label">Method</span><span id="psFamily" class="pam-seg"></span>
-                    <span class="ps-label">Variant</span><span id="psMethod" class="pam-seg"></span>
-                    <span class="ps-label">Foveal Mask</span><span id="psEcc" class="pam-seg"></span>
-                    <span class="ps-label">Level</span><span class="ps-levelrow"><span id="psLevel" class="pam-seg"></span><button type="button" id="psAutoLevel" class="ps-check" title="always select the highest level below the 75 % threshold of this method and mask, i.e. the strongest degradation observers could not reliably detect">Auto-select highest invisible level</button></span>
-                    <span class="ps-label">Reference</span><span id="psRef" class="pam-seg"></span>
-                </div>
-                <div id="psChart"></div>
-                </div>
-                <div id="psText" hidden></div>
-
-            </div>
-        </div>
-
-        
-        <div class="section">    
-            <h2>Fast Forward</h2>
-            <div class="video">
-                <iframe style="width:100%; aspect-ratio:16/9; height:auto;" src="https://www.youtube.com/embed/u6xhzA40Af0?si=opIyZR0rUja6pN-A&amp;start=6803" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
-        </div>
-
-
-        <div class="section">    
-            <h2>BibTeX</h2>
+            </details>
+            <h3 style="margin-top: 32px;">BibTeX</h3>
             <div class="bib" role="table" aria-label="BibTeX entry">
                 <div class="row" role="row"><span role="cell">@inproceedings{kergassner-2026,</span></div>
                 <div class="row" role="row"><span role="cell" class="bib-key">author</span><span role="cell">=</span><span role="cell">{Kerga\ss{}ner, Sophie and Didyk, Piotr},</span></div>
@@ -284,20 +499,12 @@
             </div>
         </div>
 
-
-
     </div>
 
-
     <div class="color-bar" style="height:25vh"></div>
-    
-
-
 
     <script type="module" src="projects/phase-aligned-metamers/realtime/main.js"></script>
-    <script type="module" src="projects/phase-aligned-metamers/study/study.js?v=32"></script>
-
-
+    <script type="module" src="projects/phase-aligned-metamers/explainer/explainer.js?v=12"></script>
     <script src="bib-copy.js" defer></script>
 </body>
 </html>
